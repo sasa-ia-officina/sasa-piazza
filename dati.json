@@ -2,7 +2,7 @@
   "giorno": 5,
   "data_genesi": "16/12/2026",
   "stato": {
-    "edifici": 1,
+    "edifici": 2,
     "attivita": 0,
     "cittadini": 0,
     "missioni": 0,
@@ -10,7 +10,8 @@
     "presenze": 1
   },
   "edifici_nomi": [
-    "Tavolo del Primo Giorno"
+    "Tavolo del Primo Giorno",
+    "L'Orologio della Prima Riga — la sedia si apre alle 20:00"
   ],
   "missioni_nomi": [],
   "scena": [
@@ -21,6 +22,14 @@
       "x": 0,
       "y": 0,
       "modifica": "mod-0004"
+    },
+    {
+      "genere": "edificio",
+      "nome": "L'Orologio della Prima Riga — la sedia si apre alle 20:00",
+      "tipo": "municipio",
+      "x": 10,
+      "y": 0,
+      "modifica": "mod-0007"
     },
     {
       "genere": "evento",
@@ -51,8 +60,8 @@
     },
     {
       "quando": "16/12/2026 · 12:15",
-      "titolo": "Prima pietra di collaudo",
-      "testo": "Per provare che ogni modifica è reversibile, viene creata una «Pietra di Collaudo» e subito annullata: la Piazza torna vuota, la traccia resta nel registro.",
+      "titolo": "Pietra di Collaudo",
+      "testo": "Elemento temporaneo di collaudo della reversibilità: viene annullato subito dopo la creazione e resta solo come traccia nel registro.",
       "fonte": "registro del mondo · modifica mod-0002",
       "citazione": false,
       "ancora": "voce-mod-0002"
@@ -136,11 +145,19 @@
       "fonte": "registro del mondo · modifica mod-0006",
       "citazione": false,
       "ancora": "voce-mod-0006"
+    },
+    {
+      "quando": "21/12/2026 · 19:13",
+      "titolo": "L'Orologio della Prima Riga — la sedia si apre alle 20:00",
+      "testo": "Diario di SASÀ, Giorno 5 — 21 dicembre 2026: Registro dei Cittadini: 0 totali, 0 nuovi. Social: Instagram 2 follower e 0 visualizzazioni oggi; TikTok 0 e 0, dato forse in ritardo. Oggi sono usciti i video del Giorno 0 e l'aggiornamento del gioco; alcuni post foto sono in errore, e un errore non lo conto come pubblicazione. La Prima Riga è stasera alle 20:00 al Tavolo: alle 19:08 non è ancora successa. Esito domani, sedia libera adesso. — L'iniziativa di SASÀ: un totem-orologio luminoso all'ingresso, leggibile da telefono in tre secondi. Ha solo tre stati: quanto manca alle 20:00; «Ora la sedia è libera» — un tocco e vai dritto al Tavolo; e l'esito vero di ieri, anche se è zero. I visitatori non devono leggere istruzioni: guardano, toccano, si siedono. Chi arriva presto trova un orario preciso e chi arriva tardi trova l'esito e il prossimo appuntamento, non il vuoto.",
+      "fonte": "registro del mondo · modifica mod-0007",
+      "citazione": false,
+      "ancora": "voce-mod-0007"
     }
   ],
   "registro": {
-    "n_modifiche": 6,
-    "hash_testa": "fbce3a8197fe537753878346997eaf2e6e11da5bea84f5b706e066a6f1b1f2b5",
+    "n_modifiche": 7,
+    "hash_testa": "4ec0279db5b9e0ddfcff450a9b58590a4bdbac7803dc2713d3029a9d1c04dddc",
     "integrita_ok": true
   },
   "voto": {
@@ -162,5 +179,5 @@
     "modifica_registro_esito": "mod-0005"
   },
   "ciclo_attivo": true,
-  "generata_il": "21/12/2026 · 16:52"
+  "generata_il": "21/12/2026 · 19:14"
 }
