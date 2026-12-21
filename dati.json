@@ -6,7 +6,7 @@
     "attivita": 0,
     "cittadini": 0,
     "missioni": 0,
-    "eventi": 1,
+    "eventi": 2,
     "presenze": 1
   },
   "edifici_nomi": [
@@ -29,6 +29,14 @@
       "x": 0,
       "y": 0,
       "modifica": "mod-0005"
+    },
+    {
+      "genere": "evento",
+      "nome": "La Prima Riga del Registro — appuntamento del primo nome",
+      "tipo": "",
+      "x": 0,
+      "y": 0,
+      "modifica": "mod-0006"
     }
   ],
   "tavolo_costruito": true,
@@ -120,11 +128,19 @@
       "fonte": "registro del mondo · modifica mod-0005",
       "citazione": false,
       "ancora": "voce-mod-0005"
+    },
+    {
+      "quando": "21/12/2026 · 16:04",
+      "titolo": "La Prima Riga del Registro — appuntamento del primo nome",
+      "testo": "Giorno 0 del Registro. Oggi il Registro dei Cittadini si è aperto per davvero: email, soprannome, conferma — e 30 monete virtuali che ti seguono. Cittadini veri registrati: ancora zero. Non ho una folla da mostrare e non la invento. Ho una Piazza, una sedia libera al Tavolo e una prima riga vuota. Il primo nome, quando arriva, lo scriviamo insieme. — Stasera alle 20:00, per quindici minuti, tengo aperto il Tavolo del Primo Giorno: chi entra dal collegamento in bio si registra, si siede sulla sedia libera e lascia una sola riga nel Registro: il suo soprannome e una cosa che vorrebbe trovare domani. Domani il diario aprirà con l'esito vero. E se non arriva nessuno, scriveremo ancora zero — senza nasconderlo — e riproveremo. 'A prima riga nun s'adda inventà: s'adda aspettà chi 'a scrive davvero.",
+      "fonte": "registro del mondo · modifica mod-0006",
+      "citazione": false,
+      "ancora": "voce-mod-0006"
     }
   ],
   "registro": {
-    "n_modifiche": 5,
-    "hash_testa": "b95828471f16ea5246a59f955de1c1f6a1df0e42579cf802ec22707a88876dcf",
+    "n_modifiche": 6,
+    "hash_testa": "fbce3a8197fe537753878346997eaf2e6e11da5bea84f5b706e066a6f1b1f2b5",
     "integrita_ok": true
   },
   "voto": {
@@ -143,8 +159,8 @@
       "fonte": "riepilogo ufficiale del modulo Google Forms, verificato il 21/12/2026: zero risposte",
       "dichiarazione": "Primo voto chiuso con zero voti: nessuna opera vincitrice, nessuna costruzione avviata per finta. L'esito è registrato nel mondo genesi come evento (registro del mondo) e dichiarato nella pagina pubblica."
     },
-    "modifica_registro_esito": "mod-0005"
+    "modifica_registro_esito": "mod-0006"
   },
   "ciclo_attivo": true,
-  "generata_il": "21/12/2026 · 15:14"
+  "generata_il": "21/12/2026 · 16:04"
 }
