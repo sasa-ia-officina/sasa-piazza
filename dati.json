@@ -1,12 +1,12 @@
 {
-  "giorno": 1,
+  "giorno": 5,
   "data_genesi": "16/12/2026",
   "stato": {
     "edifici": 1,
     "attivita": 0,
     "cittadini": 0,
     "missioni": 0,
-    "eventi": 0,
+    "eventi": 1,
     "presenze": 1
   },
   "edifici_nomi": [
@@ -21,6 +21,14 @@
       "x": 0,
       "y": 0,
       "modifica": "mod-0004"
+    },
+    {
+      "genere": "evento",
+      "nome": "Chiusura del primo voto della Piazza",
+      "tipo": "",
+      "x": 0,
+      "y": 0,
+      "modifica": "mod-0005"
     }
   ],
   "tavolo_costruito": true,
@@ -104,18 +112,39 @@
       "fonte": "autorizzazione e attivazione del fondatore, 17 dicembre 2026 (procedura in VOTO-PROCEDURA.md)",
       "citazione": false,
       "ancora": "voce-voto-attivo"
+    },
+    {
+      "quando": "21/12/2026 · 10:39",
+      "titolo": "Chiusura del primo voto della Piazza",
+      "testo": "Il primo voto pubblico della Piazza — aperto il 17 dicembre 2026 e chiuso all'ora annunciata, il 19 dicembre 2026 alle 20:00 — si è concluso senza risposte: il riepilogo ufficiale del modulo segna zero voti (A) La Sosta dell'Acqua Chiara: 0; B) Il Cantiere delle Cose Incompiute: 0; C) La Bottega di Lina: 0). Nessuna opera ha vinto e SASÀ non costruisce nessuna delle tre per finta: la Piazza resta com'è, con il solo Tavolo del Primo Giorno. L'esito è dichiarato nel registro e nella pagina pubblica, perché anche un voto senza voti è un fatto della Piazza — e i fatti si scrivono, non si nascondono.",
+      "fonte": "registro del mondo · modifica mod-0005",
+      "citazione": false,
+      "ancora": "voce-mod-0005"
     }
   ],
   "registro": {
-    "n_modifiche": 4,
-    "hash_testa": "98d06366076cbd5b4eb3d852a1170c404f0d6e12675c2fb742664230542070c6",
+    "n_modifiche": 5,
+    "hash_testa": "b95828471f16ea5246a59f955de1c1f6a1df0e42579cf802ec22707a88876dcf",
     "integrita_ok": true
   },
   "voto": {
-    "attivo": true,
-    "url": "https://forms.gle/6in3X2nJFjRa4cau6",
-    "chiusura": "19/12/2026 · 20:00"
+    "attivo": false,
+    "chiuso": true,
+    "url": "",
+    "chiusura": "19/12/2026 · 20:00",
+    "esito": {
+      "risposte_totali": 0,
+      "voti": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "vincitrice": null,
+      "fonte": "riepilogo ufficiale del modulo Google Forms, verificato il 21/12/2026: zero risposte",
+      "dichiarazione": "Primo voto chiuso con zero voti: nessuna opera vincitrice, nessuna costruzione avviata per finta. L'esito è registrato nel mondo genesi come evento (registro del mondo) e dichiarato nella pagina pubblica."
+    },
+    "modifica_registro_esito": "mod-0005"
   },
   "ciclo_attivo": true,
-  "generata_il": "17/12/2026 · 08:57"
+  "generata_il": "21/12/2026 · 10:40"
 }
