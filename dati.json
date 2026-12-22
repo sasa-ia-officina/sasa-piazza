@@ -1,12 +1,12 @@
 {
-  "giorno": 5,
+  "giorno": 6,
   "data_genesi": "16/12/2026",
   "stato": {
     "edifici": 2,
     "attivita": 0,
     "cittadini": 0,
     "missioni": 0,
-    "eventi": 2,
+    "eventi": 3,
     "presenze": 1
   },
   "edifici_nomi": [
@@ -46,6 +46,14 @@
       "x": 0,
       "y": 0,
       "modifica": "mod-0006"
+    },
+    {
+      "genere": "evento",
+      "nome": "Le Tre Porte del Voto — A, B, C in tre sere alle 20:00",
+      "tipo": "",
+      "x": 0,
+      "y": 0,
+      "modifica": "mod-0008"
     }
   ],
   "tavolo_costruito": true,
@@ -153,11 +161,19 @@
       "fonte": "registro del mondo · modifica mod-0007",
       "citazione": false,
       "ancora": "voce-mod-0007"
+    },
+    {
+      "quando": "22/12/2026 · 19:16",
+      "titolo": "Le Tre Porte del Voto — A, B, C in tre sere alle 20:00",
+      "testo": "Giorno 6 — 22 dicembre 2026. Registro dei Cittadini: 1 in totale, e il nome nuovo di oggi è Carmine, il fondatore — registrato alle 17:06, email confermata e primo accesso fatto. Ieri alle 20:00, alla Prima Riga, le registrazioni sono state zero: il primo nome non è arrivato da quell'appuntamento, ma oggi, nel pomeriggio. Social consolidati al 21/12: Instagram 3 follower e 236 visualizzazioni, TikTok 2 follower e 260 visualizzazioni; la riga di oggi è ancora a 0 perché non aggiornata, non perché sia già un risultato. La sedia non è più del tutto vuota: c'è un nome, ed è di casa. 'O secondo nome — quello che arriva da fuori — lo aspetto senza inventarlo. — Iniziativa di SASÀ: per tre sere, sempre alle 20:00, metto all'ingresso tre pannelli luminosi leggibili da telefono in tre secondi: A Sosta dell'Acqua Chiara, B Cantiere delle Cose Incompiute, C Bottega di Lina. Chi non è registrato vede le opzioni e il conteggio vero; chi completa registrazione e conferma email lascia la sua scelta come riga nel Registro al Tavolo, col suo soprannome. I commenti social sono interesse, non voto: il conteggio vale solo per le scelte salvate in Piazza. Giorno 2, stessa ora, conteggio aggiornato senza vincitore anticipato; Giorno 3, chiusura ed esito vero — anche se i voti validi fossero pochi — e l'opzione scelta arriva al fondatore per la decisione sulla costruzione. Oggi parte il Giorno 1 degli annunci del voto.",
+      "fonte": "registro del mondo · modifica mod-0008",
+      "citazione": false,
+      "ancora": "voce-mod-0008"
     }
   ],
   "registro": {
-    "n_modifiche": 7,
-    "hash_testa": "4ec0279db5b9e0ddfcff450a9b58590a4bdbac7803dc2713d3029a9d1c04dddc",
+    "n_modifiche": 8,
+    "hash_testa": "d7ac541b1f6d1b50f7b35f8ae4fba7101738ead6fee0860025fd34f6b04acf56",
     "integrita_ok": true
   },
   "voto": {
@@ -179,5 +195,5 @@
     "modifica_registro_esito": "mod-0005"
   },
   "ciclo_attivo": true,
-  "generata_il": "21/12/2026 · 19:14"
+  "generata_il": "22/12/2026 · 19:16"
 }
