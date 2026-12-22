@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reimposta la password — La Piazza di SASÀ</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#FFF6E9; color:#2B2118;
+    margin:0; padding:24px 16px 48px; line-height:1.55; }
+  main { max-width:680px; margin:0 auto; }
+  h1 { font-size:1.6rem; }
+  a { color:#0E4F47; font-weight:700; }
+  .box { background:#fff; border:1px solid #EAD9B8; border-radius:16px; padding:18px; }
+  label { display:block; font-weight:700; margin-top:1em; }
+  input { width:100%; box-sizing:border-box; font-size:1.05rem; padding:12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Reimposta la password</h1>
+  <div class="box">
+    <p id="attesa">Sto controllando il collegamento… un momento.</p>
+
+    <form id="modulo" hidden>
+      <p>Hai chiesto di reimpostare la password del tuo account di cittadino
+      della Piazza di SASÀ. Scegline una nuova:</p>
+      <label for="pw1">Nuova password (almeno 6 caratteri)</label>
+      <input id="pw1" type="password" autocomplete="new-password">
+      <label for="pw2">Ripeti la password</label>
+      <input id="pw2" type="password" autocomplete="new-password">
+      <p><button id="salva" type="submit">Salva la nuova password</button></p>
+      <p id="errore" role="alert"></p>
+    </form>
+
+    <div id="fatto" hidden>
+      <p><strong>Password cambiata!</strong> Ora puoi tornare nel gioco
+      ed entrare con la nuova password.</p>
+      <p><a class="vai" href="gioco/">Vai al gioco →</a></p>
+    </div>
+
+    <div id="nonvalido" hidden>
+      <p><strong>Collegamento non valido o scaduto:</strong> richiedine uno
+      nuovo dal gioco, premendo «Password dimenticata?» nella schermata
+      di accesso.</p>
+      <p><a class="vai" href="gioco/">Vai al gioco →</a></p>
+    </div>
+
+    <p style="margin-top:2em"><a href="./">← Torna alla Piazza</a> ·
+    <a href="privacy.html">Privacy</a></p>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // Stessi due valori pubblici già distribuiti nel gioco
+  // (progetto/registro_config.gd): l'indirizzo del progetto e la
+  // chiave "anon". La chiave anon è pubblica per disegno di
+  // Supabase: a proteggere i dati ci pensano le regole RLS del
+  // database — ciascun cittadino può toccare solo il proprio
+  // account. La chiave service_role NON sta qui né nel gioco.
+  var URL_SUPABASE = "https://qooxjolseqpdfbmwbmbp.supabase.co";
+  var CHIAVE_ANONIMA = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvb3hqb2xzZXFwZGZibXdibWJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NTkwMDQsImV4cCI6MjExMzQzNTAwNH0.R5gYp4OpXd8Z2dZbRB9yX52ETjRZeyiKMk2F_9EKuRA";
+
+  var attesa = document.getElementById("attesa");
+  var modulo = document.getElementById("modulo");
+  var fatto = document.getElementById("fatto");
+  var nonvalido = document.getElementById("nonvalido");
+  var errore = document.getElementById("errore");
+  var mostrato = false;
+
+  function mostraModulo() {
+    if (mostrato) return;
+    mostrato = true;
+    attesa.hidden = true;
+    nonvalido.hidden = true;
+    modulo.hidden = false;
+    document.getElementById("pw1").focus();
+  }
+  function mostraNonValido() {
+    if (mostrato) return;
+    mostrato = true;
+    attesa.hidden = true;
+    modulo.hidden = true;
+    nonvalido.hidden = false;
+  }
+
+  var client = window.supabase.createClient(URL_SUPABASE, CHIAVE_ANONIMA);
+
+  // La libreria legge da sola il codice di recupero dall'indirizzo
+  // (arriva dal collegamento nell'email) e apre la sessione di
+  // recupero: a quel punto scatta l'evento PASSWORD_RECOVERY.
+  client.auth.onAuthStateChange(function (evento) {
+    if (evento === "PASSWORD_RECOVERY") mostraModulo();
+  });
+  // Se la sessione di recupero è già pronta (es. pagina ricaricata
+  // con lo stesso collegamento), il modulo si mostra lo stesso.
+  client.auth.getSession().then(function (esito) {
+    if (esito.data && esito.data.session) mostraModulo();
+  });
+  // Niente sessione entro pochi secondi: il collegamento non è
+  // valido (o è scaduto, o è già stato usato).
+  setTimeout(function () { if (!mostrato) mostraNonValido(); }, 4000);
+
+  modulo.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var pw1 = document.getElementById("pw1").value;
+    var pw2 = document.getElementById("pw2").value;
+    errore.textContent = "";
+    if (pw1.length < 6) {
+      errore.textContent = "La password deve avere almeno 6 caratteri.";
+      return;
+    }
+    if (pw1 !== pw2) {
+      errore.textContent = "Le due password non sono uguali: ricontrollale.";
+      return;
+    }
+    var salva = document.getElementById("salva");
+    salva.disabled = true;
+    salva.textContent = "Sto salvando…";
+    client.auth.updateUser({ password: pw1 }).then(function (esito) {
+      if (esito.error) {
+        salva.disabled = false;
+        salva.textContent = "Salva la nuova password";
+        errore.textContent = "Non sono riuscito a salvare la password: il collegamento potrebbe essere scaduto. Richiedine uno nuovo dal gioco.";
+        return;
+      }
+      modulo.hidden = true;
+      fatto.hidden = false;
+    });
+  });
+</script>
+<style>
+  input { border:1px solid #CBB489; border-radius:10px; }
+  button { background:#0E4F47; color:#fff; font-weight:700; font-size:1.05rem;
+    border:0; border-radius:10px; padding:12px 20px; cursor:pointer; }
+  button:disabled { opacity:.6; }
+  .vai { font-size:1.1rem; }
+  #errore { color:#B03A2E; font-weight:700; }
+</style>
+</body>
+</html>
