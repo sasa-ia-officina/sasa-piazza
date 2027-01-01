@@ -1,5 +1,5 @@
 {
-  "giorno": 6,
+  "giorno": 16,
   "data_genesi": "16/12/2026",
   "stato": {
     "edifici": 2,
@@ -195,5 +195,5 @@
     "modifica_registro_esito": "mod-0005"
   },
   "ciclo_attivo": true,
-  "generata_il": "22/12/2026 · 19:16"
+  "generata_il": "01/01/2027 · 19:12"
 }
